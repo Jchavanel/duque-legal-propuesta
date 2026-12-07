@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Daniel Lorenzo Duque, abogado en Gran Canaria. Explora tu situación de familia, alquiler o trabajo y prepara tu primera consulta.">
   <title>Duque Legal Abogados · Daniel Lorenzo Duque | Gran Canaria</title>
-  <link rel="icon" href="assets/duque.svg?v=clara" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/web.css?v=clara">
-  <script src="assets/web.js" defer></script>
+  <link rel="icon" href="assets/duque.svg?v=movimiento" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/web.css?v=movimiento">
+  <script src="assets/web.js?v=movimiento" defer></script>
 </head>
 <body id="inicio">
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -27,25 +27,31 @@
       </nav>
       <a class="button button-tint masthead-cta" href="#consulta">Preparar consulta</a>
     </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
   </header>
 
   <main id="contenido" tabindex="-1">
-    <section class="hero" aria-labelledby="titular">
+    <section class="hero wrap" aria-labelledby="titular">
+      <div class="hero-backdrop" aria-hidden="true"><span></span><span></span></div>
+      <div class="hero-tools"><button class="motion-button" type="button" hidden>Pausar animaciones</button></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="hero-location">Abogado en Gran Canaria</p>
-          <h1 id="titular">Hablemos de lo que te preocupa</h1>
-          <p class="hero-intro">Te ayudo a entender qué opciones tienes cuando hay un problema de familia, de alquiler o en el trabajo.</p>
+          <h1 id="titular">Tu caso empieza por una conversación</h1>
+          <p class="hero-intro">Soy Daniel Lorenzo Duque. Hablemos de qué ha pasado y qué opciones tienes en familia, vivienda o trabajo.</p>
           <div class="hero-actions">
             <a class="button button-ink" href="#consulta">Preparar mi consulta</a>
             <a class="button button-outline" href="#situaciones">Ver especialidades</a>
           </div>
         </div>
         <figure class="hero-profile">
-          <img class="hero-photo" src="assets/daniel-despacho.webp" width="700" height="394" fetchpriority="high" alt="Daniel Lorenzo Duque revisa unos documentos">
+          <div class="hero-photo-frame">
+            <img class="hero-photo" src="assets/daniel-despacho.webp" width="700" height="394" fetchpriority="high" alt="Daniel Lorenzo Duque revisa unos documentos">
+          </div>
           <figcaption class="hero-caption">
-            <span><strong>Daniel Lorenzo Duque</strong><small>ICALPA · Colegiado 7.035</small></span>
-            <a href="#daniel">Sobre mí</a>
+            <strong>Daniel Lorenzo Duque</strong>
+            <small>ICALPA · Colegiado 7.035</small>
+            <a href="#daniel">Conóceme</a>
           </figcaption>
         </figure>
       </div>
@@ -53,14 +59,14 @@
 
     <section class="section situations" id="situaciones" aria-labelledby="situaciones-titulo">
       <div class="wrap">
-        <div class="section-heading section-heading-split">
+        <div class="section-heading section-heading-split" data-reveal>
           <div>
             <p class="label">Especialidades</p>
             <h2 id="situaciones-titulo">¿En qué puedo ayudarte?</h2>
           </div>
           <p>Elige lo que más se acerca a tu situación y descubre cómo preparar la primera consulta.</p>
         </div>
-        <div class="situation-layout">
+        <div class="situation-layout" data-reveal>
           <div class="situation-nav" data-situation-nav aria-label="Áreas de consulta">
             <a href="#familia" id="elige-familia"><strong>Familia</strong><span>Separación, custodia y acuerdos</span></a>
             <a href="#vivienda" id="elige-vivienda"><strong>Vivienda</strong><span>Alquiler, impagos y desahucios</span></a>
@@ -114,10 +120,10 @@
 
     <section class="section person" id="daniel" aria-labelledby="nombre">
       <div class="wrap person-grid">
-        <div class="person-photo">
+        <div class="person-photo" data-reveal>
           <img src="assets/daniel-retrato.webp" width="244" height="326" loading="lazy" decoding="async" alt="Retrato en blanco y negro de Daniel Lorenzo Duque">
         </div>
-        <div class="person-copy">
+        <div class="person-copy" data-reveal>
           <p class="label">Sobre mí</p>
           <h2 id="nombre">Soy Daniel Lorenzo Duque</h2>
           <p>Estoy colegiado en Las Palmas. En la primera conversación, lo importante para mí es entender qué ha pasado y qué necesitas resolver.</p>
@@ -129,7 +135,7 @@
 
     <section class="section consultation" id="consulta" aria-labelledby="consulta-titulo" tabindex="-1">
       <div class="wrap consultation-grid">
-        <div class="consultation-copy">
+        <div class="consultation-copy" data-reveal>
           <p class="label">Primera consulta</p>
           <h2 id="consulta-titulo">Prepara tu primera consulta</h2>
           <p>Elige el motivo y el canal de contacto. Tendrás un primer mensaje que podrás revisar y enviar a tu ritmo.</p>
@@ -137,7 +143,7 @@
           <a href="#contacto">Prefiero contactar directamente</a>
         </div>
 
-        <div id="preparador" class="composer" hidden>
+        <div id="preparador" class="composer" data-reveal hidden>
           <label for="tema">Motivo de consulta</label>
           <div class="select-frame">
             <select id="tema">
@@ -176,7 +182,7 @@
 
     <section class="section logistics" id="contacto" aria-labelledby="contacto-titulo">
       <div class="wrap logistics-grid">
-        <div>
+        <div data-reveal>
           <p class="label">Contacto</p>
           <h2 id="contacto-titulo">¿Prefieres hablar directamente?</h2>
           <p class="hours">Lunes a viernes · 09:00–14:00</p>
@@ -186,7 +192,7 @@
             <a href="mailto:daniel@duquelegalabogados.com"><span>Correo electrónico</span><strong>daniel@duquelegalabogados.com</strong></a>
           </address>
         </div>
-        <div class="questions">
+        <div class="questions" data-reveal>
           <h3>Antes de contactar</h3>
           <details>
             <summary>¿Qué conviene tener a mano?</summary>
