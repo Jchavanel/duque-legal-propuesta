@@ -201,7 +201,7 @@ function setUpPageMotion() {
       const visible = bounds.bottom > headerHeight && bounds.top < window.innerHeight && !document.hidden;
       hero.classList.toggle('is-in-view', visible);
       if (motionOn && visible) {
-        const shift = Math.min(28, Math.max(0, headerHeight - bounds.top) * .095);
+        const shift = Math.min(36, Math.max(0, headerHeight - bounds.top) * .14);
         hero.style.setProperty('--portrait-shift', shift.toFixed(1) + 'px');
       }
     }
