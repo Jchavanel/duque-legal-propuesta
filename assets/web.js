@@ -44,8 +44,12 @@ function setUpMenu() {
 function setUpSituations(tabList) {
   const tabs = Array.from(tabList.querySelectorAll('a'));
   const panels = tabs.map((tab) => document.getElementById(tab.hash.slice(1)));
+  const compact = window.matchMedia('(max-width: 780px)');
   tabList.setAttribute('role', 'tablist');
-  tabList.setAttribute('aria-orientation', 'horizontal');
+
+  function updateOrientation() {
+    tabList.setAttribute('aria-orientation', compact.matches ? 'horizontal' : 'vertical');
+  }
 
   function choose(index, moveFocus = false) {
     tabs.forEach((tab, position) => {
@@ -74,9 +78,11 @@ function setUpSituations(tabList) {
       choose(index, true);
     });
     tab.addEventListener('keydown', (event) => {
+      const nextKey = compact.matches ? 'ArrowRight' : 'ArrowDown';
+      const previousKey = compact.matches ? 'ArrowLeft' : 'ArrowUp';
       const destinations = {
-        ArrowRight: (index + 1) % tabs.length,
-        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+        [nextKey]: (index + 1) % tabs.length,
+        [previousKey]: (index - 1 + tabs.length) % tabs.length,
         Home: 0,
         End: tabs.length - 1,
         ' ': index
@@ -87,6 +93,12 @@ function setUpSituations(tabList) {
     });
   });
 
+  if (typeof compact.addEventListener === 'function') {
+    compact.addEventListener('change', updateOrientation);
+  } else {
+    compact.addListener(updateOrientation);
+  }
+  updateOrientation();
   choose(0);
   fromHash();
   window.addEventListener('hashchange', fromHash);
